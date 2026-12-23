@@ -1,0 +1,11 @@
+<h1>Manage Enrollments</h1>
+
+{% for enrollment in enrollments %}
+    <p>
+        {{ enrollment.student.username }}
+        - {{ enrollment.course.title }}
+        - {{ enrollment.status }}
+    </p>
+{% empty %}
+    <p>No enrollments available.</p>
+{% endfor %}

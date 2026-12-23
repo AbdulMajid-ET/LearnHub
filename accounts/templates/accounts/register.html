@@ -1,0 +1,16 @@
+
+<h2>Create Your LearnHub Account</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Register</button>
+</form>
+
+<p>
+    <a href="{% url 'login' %}">
+        Already have an account? Login
+    </a>
+</p>

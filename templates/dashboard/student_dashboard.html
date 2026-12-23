@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Student Dashboard - LearnHub
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1 class="mb-3">Student Dashboard</h1>
+
+    <h4>Welcome, {{ username }}!</h4>
+
+    <p class="text-muted">
+        Welcome to LearnHub! Continue learning and developing your skills.
+    </p>
+
+    <hr>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h3>My Enrolled Courses</h3>
+
+        <a href="{% url 'course_list' %}" class="btn btn-primary">
+            Explore Courses
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        {% for enrollment in enrollments %}
+
+            <div class="col-md-6 col-lg-4 mb-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            {{ enrollment.course.title }}
+                        </h5>
+
+                        <p class="card-text">
+                            {{ enrollment.course.description }}
+                        </p>
+
+                        <p>
+                            <strong>Instructor:</strong>
+                            {{ enrollment.course.instructor.username }}
+                        </p>
+
+                        <p>
+                            <strong>Level:</strong>
+                            {{ enrollment.course.get_level_display }}
+                        </p>
+
+                        <p>
+                            <strong>Enrolled on:</strong>
+                            {{ enrollment.enrolled_at|date:"d M Y" }}
+                        </p>
+
+                        <span class="badge bg-success">
+                            {{ enrollment.get_status_display }}
+                        </span>
+
+                        <a href="{% url 'course_materials' enrollment.course.id %}"
+                            class="btn btn-primary btn-sm mt-3">
+                                View Learning Materials
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12">
+
+                <div class="alert alert-info">
+
+                    <h5>No enrolled courses yet!</h5>
+
+                    <p>
+                        You haven't enrolled in any courses.
+                        Explore available courses to start learning.
+                    </p>
+
+                    <a href="{% url 'course_list' %}"
+                       class="btn btn-primary">
+                        Browse Courses
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

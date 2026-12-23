@@ -1,0 +1,19 @@
+body {
+    background-color: #f5f6fa;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    min-height: 80vh;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #212529;
+    color: white;
+}

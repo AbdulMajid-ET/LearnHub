@@ -1,0 +1,173 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Available Courses - LearnHub
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1 class="mb-4">Available Courses</h1>
+
+    {% if perms.courses.add_course %}
+        <a href="{% url 'create_course' %}"
+           class="btn btn-primary mb-4">
+            Create Course
+        </a>
+    {% endif %}
+
+    <div class="row">
+
+        {% for course in courses %}
+
+            <div class="col-md-6 col-lg-4 mb-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            {{ course.title }}
+                        </h5>
+
+                        <p class="card-text">
+                            {{ course.description }}
+                        </p>
+
+                        <p>
+                            <strong>Instructor:</strong>
+                            {{ course.instructor.username }}
+                        </p>
+
+                        <p>
+                            <strong>Level:</strong>
+                            {{ course.get_level_display }}
+                        </p>
+
+                        <p>
+                            <strong>Price:</strong>
+                            â‚¹{{ course.price }}
+                        </p>
+
+                        <!-- Student Enrollment -->
+
+                        {% if is_student %}
+
+                            {% if course.id in enrolled_course_ids %}
+
+                                <span class="badge bg-success">
+                                    Enrolled
+                                </span>
+
+                            {% else %}
+
+                                <form method="POST"
+                                      action="{% url 'enroll_course' course.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="btn btn-success btn-sm">
+                                        Enroll Now
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        {% endif %}
+
+                        <!-- Edit Permission -->
+
+                        {% if perms.courses.change_course %}
+
+                            <a href="{% url 'edit_course' course.id %}"
+                               class="btn btn-warning btn-sm mt-2">
+                                Edit Course
+                            </a>
+
+                        {% endif %}
+
+                        <!-- Delete Permission -->
+
+                        {% if perms.courses.delete_course %}
+
+                            <a href="{% url 'delete_course' course.id %}"
+                               class="btn btn-danger btn-sm mt-2">
+                                Delete Course
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No courses available yet.
+                </div>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Pagination -->
+
+    {% if page_obj.has_other_pages %}
+
+        <nav aria-label="Course pagination">
+
+            <ul class="pagination justify-content-center">
+
+                {% if page_obj.has_previous %}
+
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?page={{ page_obj.previous_page_number }}">
+                            Previous
+                        </a>
+                    </li>
+
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+
+                    <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+
+                        <a class="page-link"
+                           href="?page={{ num }}">
+                            {{ num }}
+                        </a>
+
+                    </li>
+
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?page={{ page_obj.next_page_number }}">
+                            Next
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </nav>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

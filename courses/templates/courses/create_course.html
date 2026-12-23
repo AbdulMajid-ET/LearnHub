@@ -1,0 +1,31 @@
+
+<h1>Create Course</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <h2>Course Information</h2>
+
+    {{ course_form.as_p }}
+
+    <h2>Learning Materials</h2>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {{ material_formset.management_form }}
+
+    {% for form in material_formset %}
+        <div>
+            <h3>Material {{ forloop.counter }}</h3>
+
+            {{ form.as_p }}
+        </div>
+    {% endfor %}
+
+    <button type="submit">Create Course</button>
+
+</form>
