@@ -396,3 +396,125 @@ h1, h2, h3, h4, h5 {
     }
 
 }
+
+/* Login and Registration */
+
+.auth-container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #222;
+    border-radius: 8px;
+}
+
+.auth-container h2 {
+    text-align: center;
+    color: black;
+    margin-bottom: 25px;
+}
+
+.auth-container form p {
+    margin-bottom: 18px;
+}
+
+.auth-container label {
+    display: block;
+    margin-bottom: 6px;
+    color: black;
+    font-weight: 600;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #777;
+    border-radius: 5px;
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: 1px solid black;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.auth-container button:hover {
+    background: white;
+    color: black;
+}
+
+.auth-container a {
+    display: inline-block;
+    margin-top: 15px;
+    color: black;
+    text-decoration: underline;
+}
+
+.auth-container a:hover {
+    color: #555;
+}
+
+
+/* Login and Register Pages */
+
+.auth-page {
+    background: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border: 1px solid black;
+    border-radius: 8px;
+    background: white;
+}
+
+.auth-container h2 {
+    text-align: center;
+    color: black;
+    margin-bottom: 25px;
+}
+
+.auth-container label {
+    display: block;
+    margin-bottom: 6px;
+    color: black;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #777;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: 1px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.auth-container button:hover {
+    background: white;
+    color: black;
+}
+
+.auth-container a {
+    color: black;
+}
+    
