@@ -1,31 +1,208 @@
-# Welcome to LearnHub
 
-## Learn. Build. Grow.
+{% extends "base.html" %}
 
-Welcome to LearnHub, an online learning platform designed to help students develop new skills and expand their knowledge.
+{% block title %}Home - LearnHub{% endblock %}
 
-## Explore Our Courses
+{% block content %}
 
-Discover courses in programming, web development, databases, and other technical subjects.
+<div class="home-page">
 
-Browse available courses and enroll in the ones that interest you.
+    <!-- Hero Section -->
+    <section class="hero-section">
 
-## What You Can Do
+        <div class="hero-content">
 
-- Explore available courses.
-- Enroll in courses.
-- Access learning materials.
-- Track your enrolled courses.
-- Learn at your own pace.
+            <span class="hero-label">WELCOME TO LEARNHUB</span>
 
-## Are You an Instructor?
+            <h1>
+                Learn. Build. <span>Grow.</span>
+            </h1>
 
-Create and manage your own courses and share your knowledge with students.
+            <p>
+                Develop new skills, explore exciting courses,
+                and build your future with LearnHub.
+            </p>
 
-## Get Started Today!
+            <div class="hero-buttons">
 
-New to LearnHub? Create an account and begin your learning journey.
+                <a href="{% url 'course_list' %}"
+                   class="btn btn-primary btn-lg">
+                    Explore Courses
+                </a>
 
-Already have an account? Log in to continue learning.
+                {% if user.is_authenticated %}
 
-**Start learning with LearnHub today!**
+                    <a href="{% url 'dashboard_home' %}"
+                    class="btn btn-outline-light btn-lg">
+                        My Dashboard
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}"
+                       class="btn btn-outline-light btn-lg">
+                        Get Started
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="hero-decoration">
+            <div class="hero-icon">📚</div>
+            <h3>Your Learning Journey</h3>
+            <p>Knowledge is your greatest investment.</p>
+        </div>
+
+    </section>
+
+
+    <!-- Introduction -->
+    <section class="home-intro">
+
+        <h2>Explore Your Potential</h2>
+
+        <p>
+            LearnHub is an online learning platform designed
+            to help students develop new skills and expand
+            their knowledge.
+        </p>
+
+    </section>
+
+
+    <!-- Features -->
+    <section class="features-section">
+
+        <h2>What You Can Do</h2>
+
+        <div class="row g-4 mt-2">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📖</div>
+                    <h5>Explore Courses</h5>
+                    <p>
+                        Discover courses in programming,
+                        web development, databases, and more.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h5>Enroll in Courses</h5>
+                    <p>
+                        Choose courses that match your
+                        interests and learning goals.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h5>Access Materials</h5>
+                    <p>
+                        Access learning resources and
+                        improve your understanding.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h5>Track Progress</h5>
+                    <p>
+                        Keep track of your enrolled courses
+                        and learning activities.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🏫</div>
+                    <h5>Teach and Share</h5>
+                    <p>
+                        Instructors can create courses
+                        and share knowledge with students.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h5>Learn at Your Pace</h5>
+                    <p>
+                        Develop your skills and grow
+                        through continuous learning.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Instructor Section -->
+    <section class="instructor-section">
+
+        <div>
+            <span class="hero-label">FOR INSTRUCTORS</span>
+
+            <h2>Share Your Knowledge</h2>
+
+            <p>
+                Create and manage courses, share learning
+                materials, and help students develop their skills.
+            </p>
+        </div>
+
+        <div class="instructor-icon">👨‍🏫</div>
+
+    </section>
+
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+
+        <h2>Start Your Learning Journey Today!</h2>
+
+        <p>
+            Explore new opportunities, develop your skills,
+            and take the next step towards your goals.
+        </p>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'course_list' %}"
+               class="btn btn-light btn-lg">
+                Browse Courses
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'register' %}"
+               class="btn btn-light btn-lg">
+                Create an Account
+            </a>
+
+            <a href="{% url 'login' %}"
+               class="btn btn-outline-light btn-lg ms-2">
+                Login
+            </a>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

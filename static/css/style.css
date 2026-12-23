@@ -1,19 +1,398 @@
+
+/* General */
+
 body {
-    background-color: #f5f6fa;
+    background-color: #f4f6fb;
     font-family: Arial, sans-serif;
+    color: #1e293b;
+    margin: 0;
 }
 
-main {
+.app-layout {
     min-height: 80vh;
 }
 
-.card {
-    border-radius: 12px;
+/* Navbar */
+
+.app-navbar {
+    min-height: 70px;
+    background-color: #172554;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
-footer {
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.brand-icon {
+    background: #3b82f6;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar-links a {
+    color: #dbeafe;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar-links a:hover {
+    color: white;
+}
+
+.navbar-user {
+    color: #dbeafe;
+}
+
+/* Sidebar */
+
+.app-sidebar {
+    background-color: white;
+    padding: 30px 20px;
+    border-right: 1px solid #e2e8f0;
+}
+
+.sidebar-heading {
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    color: #475569;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.sidebar-link span {
+    margin-right: 10px;
+}
+
+.sidebar-link:hover {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+/* Main Content */
+
+.main-content {
+    padding: 35px;
+}
+
+h1, h2, h3, h4, h5 {
+    color: #172554;
+    font-weight: 700;
+}
+
+/* Cards */
+
+.card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.card-body {
+    padding: 22px;
+}
+
+/* Buttons */
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 9px 16px;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+/* Footer */
+
+.app-footer {
+    background-color: #172554;
+    color: #cbd5e1;
     text-align: center;
     padding: 20px;
-    background-color: #212529;
+}
+
+.app-footer p {
+    margin: 5px;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+
+    .app-navbar {
+        padding: 15px;
+    }
+
+    .navbar-links {
+        width: 100%;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .app-sidebar {
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 15px;
+    }
+
+    .sidebar-link {
+        display: inline-block;
+        margin-right: 5px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+}
+
+
+/* Homepage */
+
+.home-page {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Hero */
+
+.hero-section {
+    background: linear-gradient(120deg, #172554, #1e40af);
     color: white;
+    border-radius: 18px;
+    padding: 65px 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero-label {
+    color: #93c5fd;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-section h1 {
+    color: white;
+    font-size: clamp(36px, 5vw, 58px);
+    margin: 18px 0;
+}
+
+.hero-section h1 span {
+    color: #60a5fa;
+}
+
+.hero-section p {
+    color: #dbeafe;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.hero-decoration {
+    min-width: 230px;
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+}
+
+.hero-decoration h3 {
+    color: white;
+    margin-top: 15px;
+}
+
+.hero-decoration p {
+    font-size: 14px;
+}
+
+.hero-icon {
+    font-size: 75px;
+}
+
+/* Introduction */
+
+.home-intro {
+    text-align: center;
+    max-width: 750px;
+    margin: 65px auto 45px;
+}
+
+.home-intro p {
+    color: #64748b;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+/* Features */
+
+.features-section {
+    margin-bottom: 60px;
+}
+
+.features-section > h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.feature-card {
+    height: 100%;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 28px;
+    transition: 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.feature-card h5 {
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* Instructor Section */
+
+.instructor-section {
+    background: #eaf1ff;
+    border-radius: 16px;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.instructor-section h2 {
+    margin: 12px 0;
+}
+
+.instructor-section p {
+    color: #475569;
+    max-width: 650px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.instructor-icon {
+    font-size: 75px;
+}
+
+/* Call to Action */
+
+.cta-section {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 55px 25px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+}
+
+.cta-section h2 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.cta-section p {
+    color: #cbd5e1;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+/* Responsive Homepage */
+
+@media (max-width: 767px) {
+
+    .hero-section {
+        padding: 40px 25px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-decoration {
+        min-width: 0;
+    }
+
+    .instructor-section {
+        padding: 28px;
+    }
+
+    .instructor-icon {
+        display: none;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
 }
