@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from .forms import RegisterForm
+from django.contrib.auth.models import Group
 
 
 def register_view(request):
@@ -7,7 +8,11 @@ def register_view(request):
         form = RegisterForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            user = form.save()
+
+            student_group, _ = Group.objects.get_or_create(name="Student")
+            user.groups.add(student_group)
+
             return redirect("login")
 
     else:

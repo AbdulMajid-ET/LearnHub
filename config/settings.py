@@ -159,7 +159,7 @@ MAILERS = {
 
 
 LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "/accounts/dashboard/"
+LOGIN_REDIRECT_URL = "dashboard_home"
 LOGOUT_REDIRECT_URL = "/accounts/login/"
 
 

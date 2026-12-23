@@ -5,6 +5,10 @@ from courses.models import Course
 from enrollments.models import Enrollment
 
 
+def home(request):
+    return render(request, "home.html")
+
+
 def is_admin(user):
     return user.groups.filter(name="Admin").exists()
 
